@@ -1,8 +1,8 @@
 {
   "name": "polaris",
   "displayName": "Polaris Money",
-  "version": "0.1.1",
-  "description": "Let Claude check your Polaris Money balances and transactions, pay people and businesses in stablecoins, manage subscriptions and see or request virtual cards, within the accounts and limits you choose.",
+  "version": "0.2.0",
+  "description": "Let Claude read your Polaris Money accounts: balances, transactions, subscriptions and virtual cards, plus business lookups and purchase previews. Read-only: payments stay in the Polaris app.",
   "author": {
     "name": "Polaris Money",
     "email": "hello@polaris.money",
@@ -12,12 +12,12 @@
   "repository": "https://github.com/polaris-money/polaris-plugins",
   "license": "MIT",
   "keywords": [
-    "payments",
-    "stablecoins",
-    "banking",
     "finance",
-    "usdc",
-    "agent-payments"
+    "stablecoins",
+    "balances",
+    "spending",
+    "subscriptions",
+    "usdc"
   ],
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://www.polaris.money/guides/ai-agents",

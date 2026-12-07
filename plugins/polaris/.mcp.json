@@ -2,7 +2,7 @@
   "mcpServers": {
     "polaris": {
       "type": "http",
-      "url": "https://www.polaris.money/api/mcp"
+      "url": "https://www.polaris.money/api/mcp/readonly"
     }
   }
 }

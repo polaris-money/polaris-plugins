@@ -1,6 +1,6 @@
 ---
 name: polaris
-description: Check the user's Polaris Money balances, transactions, subscriptions and virtual cards, look up businesses on Polaris and preview purchases, through the Polaris connector. Read-only; payments are made by the user in the Polaris app. Use when the user asks about their Polaris money, balances, spending, subscriptions or cards.
+description: Check the user's Polaris Money balances, transactions, subscriptions and virtual cards, look up businesses on Polaris and preview purchases, through the Polaris connector (MCP). Read-only; payments are made by the user in the Polaris app. Use when the user asks about their Polaris money, balances, spending, subscriptions or cards.
 ---
 
 # Polaris Money
@@ -9,7 +9,7 @@ Polaris Money accounts hold stablecoins (USD and EUR) on several networks. Throu
 
 ## Connecting
 
-The first time you use a Polaris tool, the user signs in to Polaris in their browser and picks the accounts to share. If a tool says you're not authorized, ask the user to connect Polaris again. Never try to sign in for them.
+The first time you use a Polaris tool, the user signs in to Polaris in their browser and picks the accounts to share. If a tool says you're not authorized, ask the user to connect Polaris again (in Claude Code: `/mcp` → polaris). Never try to sign in for them.
 
 ## Tools
 
@@ -37,7 +37,7 @@ Amounts are decimal strings in the asset's units (e.g. `"12.50"`).
 
 ## When the user wants to move money
 
-You can't send payments, buy, subscribe, cancel subscriptions or request cards here. Instead:
+You can't send payments, buy, subscribe, cancel subscriptions or request cards here, and you don't sign transactions of any kind. Instead:
 
 1. Work out the details they'd need with the tools above (for a purchase, `find_business` and `preview_purchase`).
 2. Tell them exactly what to do in the Polaris app (https://www.polaris.money/app): which account, amount, recipient or business.

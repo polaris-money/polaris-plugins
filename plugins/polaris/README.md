@@ -1,19 +1,18 @@
 # Polaris Money for Claude
 
-[Polaris Money](https://www.polaris.money) is a global account for your money, powered by stablecoins. This plugin lets Claude use your Polaris accounts as an AI agent you connect yourself:
+[Polaris Money](https://www.polaris.money) is a global account for your money, powered by stablecoins. This plugin lets Claude read the Polaris accounts you choose to share:
 
-- Check balances and recent transactions across your accounts.
-- Pay people and businesses in stablecoins (USDC, EURC and more) on Tempo, Base, Ethereum and Solana.
-- Find a business's products, preview a purchase, buy or subscribe, and cancel subscriptions.
-- See each account's virtual Visa card and how much it can spend, or ask for one.
+- Balances per account, asset and network, or in total in any currency.
+- Recent transactions and where your money went.
+- Subscriptions and when they next charge.
+- Your virtual Visa cards and how much each can spend (never the card number).
+- What a business on Polaris sells, and what a purchase or payment link would cost.
+
+It's read-only: it never sends payments, buys, subscribes, cancels or signs transactions. Moving money stays in the Polaris app.
 
 ## How it works
 
-The plugin adds the Polaris MCP server (`https://www.polaris.money/api/mcp`) and a skill that teaches Claude how to use it safely. The first time Claude uses it, you sign in to Polaris in your browser and choose which accounts Claude can use and how much it can spend per payment and per month. You can also give Claude an account of its own, so its balance is its budget.
-
-Claude always asks you before it pays. Payments above your approval rules wait for you (or a teammate) to approve them in the Polaris app, and you can disconnect Claude at any time under Settings › AI agents.
-
-If MCP isn't available, the skill falls back to the [Polaris CLI](https://github.com/polaris-money/polaris-cli) (`npx @polarismoney/cli`).
+The plugin adds the read-only Polaris MCP server (`https://www.polaris.money/api/mcp/readonly`) and a skill that teaches Claude how to use it. The first time Claude uses it, you sign in to Polaris in your browser and choose which accounts to share. You can disconnect Claude at any time in the Polaris app under Settings › AI agents.
 
 ## Install
 
