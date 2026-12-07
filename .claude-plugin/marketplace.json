@@ -8,7 +8,7 @@
       "name": "polaris",
       "source": "./plugins/polaris",
       "description": "Check balances and transactions, pay in stablecoins, buy from businesses, manage subscriptions and cards on your Polaris Money accounts.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "category": "finance"
     }
   ]

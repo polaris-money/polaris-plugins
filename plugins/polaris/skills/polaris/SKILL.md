@@ -18,7 +18,7 @@ Use the **Polaris tools** (the `polaris` MCP server this plugin adds). The first
 | `list_accounts`       | Accounts you can use: `id`, `name`, `currency`, `balance`, USD value, and `kind` (`agent` accounts) |
 | `get_account_balance` | One account's balance per asset and network                                                         |
 | `get_total_balance`   | Total across accounts, in one currency                                                              |
-| `list_transactions`   | Newest first; pass `next_cursor` back as `cursor` for more                                          |
+| `list_transactions`   | Newest first; send `next_cursor` back as `cursor` for more                                          |
 | `get_payment`         | Status of a payment you made                                                                        |
 | `find_business`       | A business's products and prices (by handle or shop URL), or what a payment link asks for           |
 | `preview_purchase`    | What a purchase would cost and do, without paying                                                   |
@@ -71,5 +71,5 @@ If the Polaris tools aren't available (for example in a terminal agent without M
 
 1. Run it with `npx @polarismoney/cli` (Node.js 20+), or install it with `npm install -g @polarismoney/cli` and run `polaris`.
 2. Check it's connected: `polaris accounts --json`. If it isn't, ask the user to run `polaris login` themselves; it opens their browser.
-3. Always pass `--json` and read the JSON. `polaris --help` lists every command (`balance`, `transactions`, `pay`, `shop`, `buy`, `subscriptions`, `unsubscribe`, `cards`, `request-card`, `payment`).
-4. Commands that pay need `--yes`, which you only pass after the user confirmed, exactly as above.
+3. Always add `--json` and read the JSON. `polaris --help` lists every command (`balance`, `transactions`, `pay`, `shop`, `buy`, `subscriptions`, `unsubscribe`, `cards`, `request-card`, `payment`).
+4. Commands that pay need `--yes`, which you only add after the user confirmed, exactly as above.

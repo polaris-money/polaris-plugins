@@ -18,7 +18,7 @@ The first time you use a Polaris tool, the user signs in to Polaris in their bro
 | `list_accounts`       | Accounts you can see: `id`, `name`, `currency`, `balance` and USD value                    |
 | `get_account_balance` | One account's balance per asset and network                                                |
 | `get_total_balance`   | Total across accounts, in one currency (e.g. USD or EUR)                                   |
-| `list_transactions`   | Newest first, for one account or all; pass `next_cursor` back as `cursor` for more         |
+| `list_transactions`   | Newest first, for one account or all; send `next_cursor` back as `cursor` for more         |
 | `get_payment`         | Status of a payment (pending approval, sending, sent with explorer link, failed, rejected) |
 | `find_business`       | A business's products and prices (by handle or shop URL), or what a payment link asks for  |
 | `preview_purchase`    | What buying a product or paying a link would cost from an account, without paying          |
