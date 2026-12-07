@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "polaris": {
+      "type": "http",
+      "url": "https://www.polaris.money/api/mcp"
+    }
+  }
+}

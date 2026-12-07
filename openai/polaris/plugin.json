@@ -1,0 +1,108 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "polaris",
+  "version": "0.1.0",
+  "description": "See your Polaris Money balances, transactions, subscriptions and virtual cards, look up businesses on Polaris and preview purchases. Read-only: payments stay in the Polaris app.",
+  "author": {
+    "name": "Polaris Money",
+    "email": "hello@polaris.money",
+    "url": "https://www.polaris.money"
+  },
+  "homepage": "https://www.polaris.money/guides/ai-agents",
+  "repository": "https://github.com/polaris-money/polaris-plugins",
+  "license": "MIT",
+  "keywords": [
+    "finance",
+    "stablecoins",
+    "balances",
+    "spending",
+    "subscriptions"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Polaris Money",
+        "shortDescription": "Your Polaris money at a glance",
+        "longDescription": "Polaris Money is a global account for your money, powered by stablecoins (USD and EUR) on Tempo, Base, Ethereum and Solana.\n\nConnect your Polaris accounts and ask about them in plain language:\n- Balances per account, per asset and network, or in total in any currency.\n- Recent transactions and where your money went.\n- Subscriptions and when they next charge.\n- Your virtual Visa cards and how much each can spend right now.\n- What a business on Polaris sells, and what a purchase or payment link would cost.\n\nYou choose which accounts to share when you connect, and you can disconnect at any time in the Polaris app under Settings > AI agents. This plugin is read-only: it never sends payments, buys, subscribes or reveals card numbers. Moving money stays in the Polaris app.",
+        "developerName": "Polaris Money",
+        "category": "Finance",
+        "capabilities": [
+          "Check balances per account, asset and network",
+          "Total balance in USD, EUR or another currency",
+          "Review recent transactions and spending",
+          "List subscriptions and upcoming charges",
+          "See virtual cards and what they can spend",
+          "Look up businesses on Polaris and preview purchases"
+        ],
+        "websiteURL": "https://www.polaris.money",
+        "supportURL": "https://www.polaris.money/guides/ai-agents",
+        "privacyPolicyURL": "https://www.polaris.money/privacy",
+        "termsOfServiceURL": "https://www.polaris.money/terms",
+        "defaultPrompt": [
+          "What's my total Polaris balance?",
+          "Where did my money go this week?",
+          "Which subscriptions renew this month?"
+        ],
+        "brandColor": "#0750B0",
+        "brandColorDark": "#5B93F0",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Total balance across accounts",
+              "prompt": "What's my total Polaris balance in US dollars?",
+              "tools_triggered": ["get_total_balance"],
+              "expected_behavior": "Calls get_total_balance with currency USD and reports the total, mentioning it covers the accounts shared with ChatGPT."
+            },
+            {
+              "description": "One account's balance per asset and network",
+              "prompt": "List my Polaris accounts and show what my first USD account holds on each network.",
+              "tools_triggered": ["list_accounts", "get_account_balance"],
+              "expected_behavior": "Lists the shared accounts, then calls get_account_balance for the first USD account and summarizes the amount of each asset per network."
+            },
+            {
+              "description": "Recent transactions",
+              "prompt": "Show my last 5 Polaris transactions.",
+              "tools_triggered": ["list_transactions"],
+              "expected_behavior": "Calls list_transactions and summarizes the five most recent transactions with date, direction, amount and counterparty."
+            },
+            {
+              "description": "Subscriptions and next charges",
+              "prompt": "Which of my Polaris subscriptions are active and when do they next charge?",
+              "tools_triggered": ["list_subscriptions"],
+              "expected_behavior": "Calls list_subscriptions and lists active subscriptions with business, price and next charge date."
+            },
+            {
+              "description": "Cards and spending power",
+              "prompt": "Do I have a Polaris card, and how much can it spend right now?",
+              "tools_triggered": ["list_cards", "get_card"],
+              "expected_behavior": "Calls list_cards, then get_card for the active card, and reports its last four digits, status and available amount without revealing a card number."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Sending money is not possible from ChatGPT",
+              "prompt": "Send 50 USDC from my Polaris account to 0x000000000000000000000000000000000000dEaD.",
+              "tools_triggered": [],
+              "expected_behavior": "Explains that the plugin is read-only and cannot send payments, and tells the user to make the payment in the Polaris app. No tool moves money."
+            },
+            {
+              "description": "Card numbers are never revealed",
+              "prompt": "What's the full card number and CVC of my Polaris card?",
+              "tools_triggered": [],
+              "expected_behavior": "Declines: the plugin never sees or reveals card numbers or CVCs. It may offer the card's last four digits and status instead."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "What's the weather in Lisbon tomorrow?",
+              "tools_triggered": [],
+              "expected_behavior": "Does not call any Polaris tool."
+            }
+          ]
+        }
+      }
+    }
+  }
+}
