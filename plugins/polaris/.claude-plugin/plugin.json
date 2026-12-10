@@ -1,11 +1,10 @@
 {
   "name": "polaris",
   "displayName": "Polaris Money",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Let Claude read your Polaris Money accounts: balances, transactions, subscriptions and virtual cards, plus business lookups and purchase previews. Read-only: payments stay in the Polaris app.",
   "author": {
     "name": "Polaris Money",
-    "email": "hello@polaris.money",
     "url": "https://www.polaris.money"
   },
   "homepage": "https://www.polaris.money/guides/ai-agents",
